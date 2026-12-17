@@ -1,0 +1,51 @@
+@baseUrl = http://localhost:8080
+@auth = Basic user 8e108e74-2d1a-4e09-ae95-03edde49d5ec
+
+### 1. Crear empleado(s) -> 201 Created
+POST {{baseUrl}}/employees
+Authorization: {{auth}}
+Content-Type: application/json
+
+[
+  {
+    "firstName": "Evelyn",
+    "middleName": "Victoria",
+    "paternalLastName": "Juarez",
+    "maternalLastName": "Perez",
+    "age": 33,
+    "gender": "FEMENINO",
+    "birthDate": "05-03-1993",
+    "jobTitle": "Backend Engineer",
+    "active": true
+  }
+]
+
+### 2. Listar todos -> 200 OK
+GET {{baseUrl}}/employees
+Authorization: {{auth}}
+
+### 3. Consultar por ID -> 200 OK (o 404 si no existe)
+GET {{baseUrl}}/employees/1
+Authorization: {{auth}}
+
+### 4. Buscar por nombre parcial -> 200 OK
+GET {{baseUrl}}/employees/search?name=Eve
+Authorization: {{auth}}
+
+### 5. Actualizar empleado -> 200 OK
+PUT {{baseUrl}}/employees/1
+Authorization: {{auth}}
+Content-Type: application/json
+
+{
+  "jobTitle": "Senior Backend Engineer",
+  "active": false
+}
+
+### 6. Eliminar empleado -> 204 No Content
+DELETE {{baseUrl}}/employees/1
+Authorization: {{auth}}
+
+### 7. Health check -> 200 OK
+GET {{baseUrl}}/actuator/health
+Authorization: {{auth}}
