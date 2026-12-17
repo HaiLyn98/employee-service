@@ -1,6 +1,6 @@
 ﻿# employee-service-api
  Se crea el API Emplyee-Service con una arquitectura hexagonal
-  con los métodos rest:
+  con los métodos:
    1. - POST Crear empleados
    2. - GET Listar todos los empleados
    3. - GET Obtener empleado por ID
